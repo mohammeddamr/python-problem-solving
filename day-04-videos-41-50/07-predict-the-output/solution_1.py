@@ -3,32 +3,35 @@ Write predictions in README.md BEFORE executing this file.
 """
 
 state = {"routes": ["/pay", "/status"], "enabled": True}
-shadow = state.copy()
-alias = state
+shadow = state.copy() #shallow copy 
+alias = state #same ref 
 
 requests = ["/pay", "/legacy", "/pay", "/status"]
 index = 0
 allowed_count = 0
 
-while index < len(requests):
-    route = requests[index]
+while index < len(requests): #4 itirations
+    route = requests[index] #
 
     if route in shadow["routes"] and alias["enabled"]:
-        allowed_count += 1
+        allowed_count += 1 # pay pay status = 3
     elif route == "/legacy":
-        shadow["routes"].append("/legacy")
+        shadow["routes"].append("/legacy") # once
 
     index += 1
 else:
-    print("FINISHED", index)
+    print("FINISHED", index) #finshed 4 
 
-print(allowed_count)
-print(state["routes"])
-print(shadow["routes"] is state["routes"])
+#state=alias={"routes": ["/pay", "/status","/legacy"], "enabled": True}
+#shadow={"routes": ["/pay", "/status","/legacy"], "enabled": True}
 
-alias["enabled"] = False
-print(shadow["enabled"])
-print(state["enabled"])
-print("legacy" in shadow["routes"])
-print("ready" if allowed_count >= 3 else "blocked")
-print((0 or "online") and not 0)
+print(allowed_count)#3
+print(state["routes"])#["/pay", "/status","/legacy"]
+print(shadow["routes"] is state["routes"]) #True
+
+alias["enabled"] = False #state=alias={"routes": ["/pay", "/status","/legacy"], "enabled": False}
+print(shadow["enabled"]) #True
+print(state["enabled"]) #False
+print("legacy" in shadow["routes"]) #False dueto the /
+print("ready" if allowed_count >= 3 else "blocked") #ready
+print((0 or "online") and not 0) #True
