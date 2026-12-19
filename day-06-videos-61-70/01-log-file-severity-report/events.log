@@ -1,0 +1,6 @@
+2026-12-01|auth|INFO|login_ok
+2026-12-01|payments|ERROR|timeout
+2026-12-01|auth|WARN|slow_response
+2026-12-01|payments|ERROR|duplicate_charge
+2026-12-01|search|INFO|cache_hit
+2026-12-01|auth|ERROR|invalid_token

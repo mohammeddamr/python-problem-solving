@@ -1,0 +1,3 @@
+keyboard,12
+mouse,4
+headset,7
