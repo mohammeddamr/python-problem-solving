@@ -6,27 +6,27 @@ See README.md for requirements; no completed solution is provided.
 # Predict the output in README.md before running this script.
 
 records = [2, 4, 7, 8]
-copy_records = records.copy()
+copy_records = records.copy() #copy_records=[2, 4, 7, 8] w law wahed atghaiar msh hiqasar fy el tanyshallow copy
 
-for value in records:
+for value in records: #law feh ay odd number gwa hi3ml break w mi3mlsh el else 
     if value % 2:
         break
 else:
     print("ALL EVEN")
 
-print(value)
-copy_records.append(10)
-print(records)
-print(copy_records[-2:])
+print(value) #7 Because the for and if donot make a separted scope in python
+copy_records.append(10) #copy_records=[10,2, 4, 7, 8]
+print(records) #records = [2, 4, 7, 8]
+print(copy_records[-2:]) # [7,8]
 
-def summarize(name, *numbers, active=True, **labels):
+def summarize(name, *numbers, active=True, **labels): ## labels hena bettgm3 fy dict 
     total = 0
     for number in numbers:
-        total += number
+        total += number # sum(numbers)
     return name, total, active, labels.get("region", "global")
-
+#nochange,sum(numbers),active and default=True,higeb el region w law mad mawgowda hirgha b global 
 settings = {"region": "me"}
-result = summarize("api", *records[:2], **settings)
-print(result)
-print(summarize("db", 5, active=False)[-1])
-print(len(settings))
+result = summarize("api", *records[:2], **settings) #name=api,2+4=6,true,"me"
+print(result)#name=api,2+4=6,true,"me"
+print(summarize("db", 5, active=False)[-1])#global
+print(len(settings))#1
